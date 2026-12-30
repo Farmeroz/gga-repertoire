@@ -1,0 +1,223 @@
+.repertoire .window-content {
+  padding: 0;
+  overflow: hidden;
+}
+.rep-root {
+  --tone: light-dark(#17645c, #86ded2);
+  --line: color-mix(in srgb, currentColor 20%, transparent);
+  --tint: color-mix(in srgb, var(--tone) 12%, transparent);
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+  height: 100%;
+  padding: 12px;
+  gap: 8px;
+  font: 14px/1.4 var(--font-primary, sans-serif);
+  container-type: inline-size;
+}
+.rep-root :is(header, nav, label) {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+  flex-wrap: wrap;
+}
+.rep-root header strong {
+  font-size: 18px;
+  color: var(--tone);
+  overflow-wrap: anywhere;
+}
+.rep-root header span {
+  margin-right: auto;
+  opacity: 0.75;
+}
+.rep-root :is(button, select, input[type="search"]) {
+  width: auto;
+  height: auto;
+  min-height: 29px;
+  min-width: 0;
+  line-height: 1.25;
+  padding: 5px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: inherit;
+  background: transparent;
+  font: inherit;
+  white-space: normal;
+}
+.rep-root select {
+  max-width: 170px;
+  padding-right: 22px;
+  white-space: nowrap;
+}
+.rep-root nav input[type="search"] {
+  flex: 1 1 185px;
+}
+.rep-root button:is(.active, :hover, :focus-visible) {
+  background: var(--tint);
+  border-color: var(--tone);
+  color: var(--tone);
+  box-shadow: none;
+}
+.rep-root button.active {
+  font-weight: bold;
+}
+.rep-root label {
+  gap: 3px;
+}
+.rep-root input[type="checkbox"] {
+  margin: 0 3px;
+  width: 16px;
+  height: 16px;
+}
+.rep-body {
+  display: flex;
+  min-height: 0;
+  flex: 1;
+  gap: 12px;
+  border-top: 1px solid var(--line);
+  padding-top: 8px;
+}
+.rep-root main,
+.rep-root aside {
+  overflow: auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+.rep-root main {
+  flex: 1;
+}
+.rep-root aside {
+  width: 255px;
+  border-left: 1px solid var(--line);
+  padding: 6px 10px 16px 14px;
+}
+.rep-root aside h3 {
+  font: 600 18px/1.25 var(--font-primary, sans-serif);
+  margin: 0;
+  color: var(--tone);
+}
+.rep-root aside dl {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 5px 12px;
+}
+.rep-root aside dt {
+  opacity: 0.75;
+}
+.rep-root aside dd {
+  margin: 0;
+  text-align: right;
+}
+.rep-root aside :is(label, select, textarea) {
+  margin: 5px 0;
+}
+.rep-root aside select {
+  max-width: 100%;
+  width: 100%;
+}
+.rep-root aside textarea {
+  min-height: 90px;
+  color: inherit;
+}
+.rep-root summary {
+  cursor: pointer;
+}
+.rep-root .notes {
+  white-space: pre-wrap;
+}
+.rep-root main > button {
+  width: 100%;
+  display: block;
+  text-align: left;
+  font-weight: bold;
+  color: var(--tone);
+  background: var(--tint);
+  margin: 6px 0;
+}
+.rep-row {
+  display: grid;
+  align-items: center;
+  gap: 4px;
+  grid-template-columns: 34px minmax(95px, 1fr) 55px;
+  border-bottom: 1px solid var(--line);
+  padding: 3px;
+}
+.rep-row.selected,
+.rep-row:hover {
+  background: var(--tint);
+}
+.rep-row button {
+  border-color: transparent;
+}
+.rep-row button[data-act="star"] {
+  font-size: 20px;
+  padding: 0;
+}
+.rep-row button[data-act="star"].active {
+  color: light-dark(#935400, #ffce66);
+}
+.rep-row button[data-act="detail"] {
+  text-align: left;
+  display: block;
+  overflow-wrap: anywhere;
+}
+.rep-row small {
+  opacity: 0.75;
+  font-size: 12px;
+}
+.rep-row button[data-key] {
+  border-color: var(--tone);
+  color: var(--tone);
+  font-weight: bold;
+  font-variant-numeric: tabular-nums;
+}
+.rep-root .manage .rep-row {
+  grid-template-columns: 34px minmax(90px, 1fr) 52px 88px;
+}
+.rep-root .Table .rep-row {
+  grid-template-columns: 32px minmax(95px, 1fr) 55px 72px 62px 85px;
+  min-width: 435px;
+}
+.rep-root .Table span {
+  text-align: center;
+}
+.rep-root .Cards .entries {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 245px), 1fr));
+  gap: 8px;
+}
+.rep-root .Cards .rep-row {
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  padding: 9px;
+  grid-template-columns: 34px 1fr 55px;
+}
+.rep-root .Cards small {
+  display: block;
+}
+.rep-root .Cards span {
+  font-size: 12px;
+}
+@container (max-width:660px) {
+  .rep-body {
+    flex-direction: column;
+  }
+  .rep-root aside {
+    width: 100%;
+    height: 40%;
+    border-left: none;
+    border-top: 1px solid var(--line);
+  }
+}
+
+.rep-root button.rep-ref {
+  display: inline;
+  min-height: 0;
+  padding: 0 2px;
+  border: 0;
+  color: var(--tone);
+  text-decoration: underline;
+  text-underline-offset: 2px;
+  cursor: pointer;
+  overflow-wrap: anywhere;
+}

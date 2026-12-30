@@ -1,0 +1,11 @@
+{
+  "name": "gga-repertoire",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "test": "node test.mjs"
+  },
+  "devDependencies": {
+    "linkedom": "0.18.12"
+  }
+}
